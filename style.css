@@ -1,0 +1,591 @@
+/* configuracion basica */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+}
+
+/* navbar con grid */
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    align-items: center;
+    padding: 0px 40px;
+    background-color: rgb(40, 39, 39);
+    height: 80px;
+
+    /* dejarlo fijo arriba */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000; /* nos aseguramos que este por encima de todo */
+}
+
+.nav-logo{
+    display: flex;
+    align-items: center;
+    margin-left: -10px;
+    height: 100%;
+}
+
+.nav-logo img {
+    height: 60px;
+    width: auto;
+}
+
+/* menu central */
+.nav-links {
+    display: flex;
+    justify-content: center; /* alineado a la izquierda del area centrañ */
+    align-items: center;
+    list-style: none; /* quitando estilo de listado */
+    height: 100%;
+    gap: 30px; /* añadiendo separacion entre elementos */
+}
+.nav-links li a {
+    text-decoration: none;
+    color: #d3d0d0;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    letter-spacing: 1px;
+}
+
+.nav-icons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+    gap: 25px;
+    margin-right: -30px;
+}
+
+.nav-icons a {
+    color: #d3d0d0;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+}
+
+.nav-icons .fa-bars {
+    display: none;
+}
+
+.nav-links li a:hover, .nav-icons a:hover {
+    color: #888888;
+}
+
+.menu {
+    display: none;
+    width: 30px;
+    cursor: pointer;
+    margin-left: 30px;
+}
+/* ver que esta todo centrado en el navbar */
+/* .nav-logo, .nav-links, .nav-icons {
+    border: 1px solid red;
+} */
+
+.hero-principal {
+    margin-top: 80px;
+    height: calc(100vh - 80px);
+    width: 100%;
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('assets/hero-principal.jpeg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: flex-end;
+    padding: 7% 5%;
+}
+
+.hero-text {
+    color: white;
+    max-width: 600px;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    font-weight: 300;
+    /* añadimos sombreado para mejor legilibilidad de los textos */
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.hero-text p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.8);
+}
+
+/* contenedor principal coches en GRID */
+.contenedor-coches {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* creamos 2 columnas iguales */
+    gap: 25px; /* espacio entre tarjetas */
+    padding: 50px 10%; /* margen lateral */
+    background-color: #f5f5f5; /* fondo claro para la seccion */
+}
+
+/* estilo tarjeta */
+.tarjeta-coche {
+    background-color: #d9d9d9; /* toque mas grisaceo para la imagen */
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-coche:hover {
+    transform: translateY(-5px);
+}
+
+/* textos */
+.info-coche h3 {
+    color: #333;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.info-coche p {
+    color: #666;
+    font-size: 0.7rem;
+}
+
+/* imagenes */
+.img-coche {
+    width: 100%;
+    height: auto;
+    margin: 20px 0;
+    min-width: 225px;
+}
+
+/* footer */
+
+.footer-coche {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.button-more {
+    background-color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.buscador-cerca {
+    background-color: #f5f5f5;
+    padding: 20px 25px;
+}
+.buscador-cerca .vendedor h3 {
+    font-size: 2.5rem;
+/*     padding: 10px 10px 10px 0;
+ */}
+
+.buscador-cerca .concesionario h4 {
+    font-size: 1rem;
+/*     padding: 10px 10px 10px 0;
+ */}
+
+.hero-buscador {
+    height: 400px; 
+    width: 100%;
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('assets/mapa-iluminado.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 7% 5%;
+}
+
+.hero-encuentra {
+    padding: 30px;
+    background-color: rgba(90, 93, 95, 0.473);
+    border-radius: 15px;
+}
+
+.hero-encuentra h3 {
+    font-size: 1.7rem;
+    color: beige;
+    padding-bottom: 5px;
+}
+
+.button-encuentra {
+    background-color: white;
+    margin-top: 10px;
+    padding: 7px 20px;
+    border-style: none;
+    border-radius: 12px;
+    font-size: 0.6rem;
+}
+
+a .button-encuentra {
+    cursor: pointer;
+}
+
+.seccion-scroll {
+    padding: 50px 0;
+    background-color: #f5f5f5;
+}
+
+.contenedor-scroll {
+    display: flex; /* pone las tarjetas una al lado de la otra */
+    overflow-x: auto; /* habilita el scroll horizonal */
+    gap: 20px;
+    padding: 10px 30px;
+    scroll-behavior: smooth; /* desplazamiento suave */
+}
+
+.tarjeta-info {
+    display: flex;
+    flex: 0 0 450px;
+    background-color: #d9d9d9;
+    border-radius: 10px;
+    align-items: start; 
+    flex-direction: column; /* pone el titulo encima de la imagen y el botton debajo*/
+    justify-content: space-between; /* separa el titulo la imagen y el botton */
+    padding: 30px;
+}
+
+.tarjeta-info h3 {
+    font-size: 1.8rem;
+    width: 100%;
+    text-align:left;
+}
+
+.tarjeta-info img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin: 20px 0;
+}
+
+.hero-negro {
+    height: 20rem; 
+    width: 100%;
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('./assets/abt-rsq8.avif');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 7% 5%;
+    margin-bottom: 30px;
+}
+
+.hero-panter {
+    margin-top: 250px;
+    color: white;
+    max-width: 600px;
+}
+
+.hero-panter h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-weight: 300;
+    /* añadimos sombreado para mejor legilibilidad de los textos */
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.hero-panter p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.8);
+}
+
+.section-contact {
+    background-color: rgb(40, 39, 39);
+    padding: 30px 20px;
+    width: 100%;
+}
+
+.contact {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 10%;
+    display: flex;
+    justify-content: space-between; /* texto izquierda boton derecha */
+    align-items: center;/* alineamos perfectamente los elementos */
+    gap: 40px; /* espacio entre elementos */
+}
+
+.contact p {
+    color: antiquewhite;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-width: 600px; /* evitamos que el texto se estire demasiado */
+}
+
+.button-contact {
+    background-color: white;
+    color: black;
+    text-decoration: none;
+    padding: 15px 45px;
+    border-radius: 50px; /* forma capsula */
+    transition: background-color 0.3s ease;
+}
+
+a .button-contact {
+    cursor: pointer;
+}
+
+.newsletter-section {
+    background-color: black;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.newsletter-container {
+    max-width: 600px;
+    margin: 0 auto; 
+}
+
+.newsletter-container h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.newsletter-container p {
+    font-size: 1rem;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+/* cpntenedor de input y boton */
+
+.input-group {
+    display: flex;
+    border: 1px solid #444; /* borde gris sutil */
+    border-radius: 50px; 
+    padding: 5px;
+    margin-bottom: 25px;
+    background-color: transparent;
+}
+
+.input-group input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 15px 25px;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.input-group button{
+    background-color: #ffffff;
+    color: black;
+    border: none;
+    padding: 0 35px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.input-group button:hover {
+    transform: scale(1.02);
+}
+
+/* checkbox y privacidad */
+.newsletter-privacy {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: #888888;
+    margin-bottom: 40px;
+}
+
+.newsletter-privacy a {
+    color: #888888;
+    text-decoration: underline;
+}
+
+/* iconos sociales */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.2rem;
+    opacity: 0.8;
+    transition: opacity 0.5s;
+}
+
+.social-icons a:hover {
+    opacity: 1;
+}
+
+.main-footer {
+    background-color: black;
+    color: white;
+    padding: 80px 10%;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-column h3 {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 3px;
+}
+
+.footer-column ul li a {
+    color: #888888;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #ffffff; 
+}
+
+.volver-arriba {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background-color: white;
+    color: black;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* le damos un estilo redondeado */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.volver-arriba:hover {
+    transform: translateY(-5px);
+}
+
+/* --- RESPONSIVE (iphone 12 pro) ---  */
+
+@media screen and (max-width: 400px) {
+    /* ajuste navbar */    
+    .nav-links {
+        display: none;
+    }
+
+    .nav-icons .fa-bars {
+        display: block;
+    }
+
+    /* hero */
+    .hero-principal {
+        margin-top: 60px;
+        height: 70vh; /* bajamos altura para que se vea mas contenido */
+        padding: 0 20px;
+    }
+
+    .hero-text {
+        padding-top: 40vh;
+        line-height: 0.9;
+    }
+    
+    /* cuadricula coches */
+    .contenedor-coches {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+    }
+
+    .tarjeta-coche {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    /* scroll horizontal (tarjetas mas estrechas) */
+    .tarjeta-info {
+        flex: 0 0 300px; /* ancho ideal para movil */
+        padding: 20px;
+    }
+
+    .tarjeta-info h3 {
+        font-size: 1.4rem;
+    }
+
+    /* seccion contacto */
+    .section-contact {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .button-contact {
+        width: 100%;
+        padding: 15px 15px;
+    }
+
+    /* newsletter */
+    .newsletter-container h2 {
+        font-size: 1.6rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+        border: none;
+        background: transparent;
+    }
+
+    .input-group input {
+        border: 1px solid #444;
+        border-radius: 50px;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+
+    .input-group button {
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    /* footer */
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .volver-arriba {
+        right: 15px;
+        bottom: 15px;
+        width: 40px;
+        height: 40px;
+    }
+}
